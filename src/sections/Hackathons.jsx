@@ -5,14 +5,21 @@ import { Camera } from "lucide-react";
 export default function Hackathons() {
   const row1 = [
     "/India_Innovates_3.jpeg",
-    "Binary2.png",
     "India_Innovates_1.jpeg",
+    "IIIT 1.jpeg",
+    "IIIT 4.jpeg",
+    "IIIT 3.png",
+    "IIIT 6.png",
   ];
 
   const row2 = [
     "India_Innovates_2.jpeg",
+    "Binary2.png",
     "RIFT_1.jpeg",
     "Binary4.jpeg",
+    "IIIT 5.png",
+    "IIIT 2.jpeg",
+    
   ];
 
   return (
