@@ -1,6 +1,13 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp, Menu, SunMoon, Volume2, VolumeX, X } from "lucide-react";
+import {
+  ArrowUp,
+  Menu,
+  SunMoon,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import Loader from "./Loader";
 import CommandPalette from "./CommandPalette";
 import {
@@ -31,7 +38,14 @@ const socials = [
   ["X", "x", "https://x.com/Shubhanshu__10"],
   ["Email", "gmail", "mailto:shubhanshus450@gmail.com"],
 ];
-const musicUrl = "/Time.mp3";
+const musicTracks = [
+  { label: "Music 1", title: "Time", src: "/Time.mp3" },
+  {
+    label: "Music 2",
+    title: "Iktara",
+    src: "/Iktara%20Instrumental%20Wake%20Up%20Sid%20Calming%20Work%20BGM%20Soothing%20After%20Work%20Relief%20Amit%20Trivedi.mp3",
+  },
+];
 
 export default function Navigation() {
   const [loaded, setLoaded] = useState(false);
@@ -39,7 +53,11 @@ export default function Navigation() {
   const [active, setActive] = useState("home");
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicError, setMusicError] = useState("");
+  const [selectedTrack, setSelectedTrack] = useState(0);
+  const [musicPickerOpen, setMusicPickerOpen] = useState(false);
   const musicRef = useRef(null);
+  const musicPickerRef = useRef(null);
+  const resumeMusicAfterTrackChangeRef = useRef(false);
   const finish = useCallback(() => setLoaded(true), []);
   useEffect(() => {
     preloadKnightImages();
@@ -53,16 +71,47 @@ export default function Navigation() {
       setActive(current?.id || "home");
     }
     function close(event) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setMusicPickerOpen(false);
+      }
+    }
+    function closeMusicPicker(event) {
+      if (
+        !musicPickerRef.current?.contains(event.target) &&
+        !event.target.closest(".music-control-toggle")
+      ) {
+        setMusicPickerOpen(false);
+      }
     }
     track();
     window.addEventListener("scroll", track, { passive: true });
     window.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", closeMusicPicker);
     return () => {
       window.removeEventListener("scroll", track);
       window.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", closeMusicPicker);
     };
   }, []);
+  useEffect(() => {
+    if (!resumeMusicAfterTrackChangeRef.current) return;
+    resumeMusicAfterTrackChangeRef.current = false;
+
+    const audio = musicRef.current;
+    if (!audio) return;
+
+    audio.play().then(
+      () => setMusicPlaying(true),
+      (error) => {
+        setMusicPlaying(false);
+        setMusicError(
+          `${musicTracks[selectedTrack].title} could not be played. Try again.`,
+        );
+        console.error("Background music playback failed.", error);
+      },
+    );
+  }, [selectedTrack]);
   function toggleTheme() {
     const dark = !document.documentElement.classList.contains("dark");
     triggerKnightThemeTransition(() => {
@@ -92,13 +141,27 @@ export default function Navigation() {
       setMusicPlaying(true);
     } catch (error) {
       setMusicPlaying(false);
-      setMusicError("Time could not be played. Try again.");
+      setMusicError(
+        `${musicTracks[selectedTrack].title} could not be played. Try again.`,
+      );
       console.error("Background music playback failed.", error);
     }
   }
+  function selectMusicTrack(trackIndex) {
+    const audio = musicRef.current;
+    const wasPlaying = musicPlaying;
+    setSelectedTrack(trackIndex);
+    setMusicError("");
+
+    if (!audio || trackIndex === selectedTrack) return;
+
+    audio.pause();
+    setMusicPlaying(false);
+    resumeMusicAfterTrackChangeRef.current = wasPlaying;
+  }
   function handleMusicError(event) {
     setMusicPlaying(false);
-    setMusicError("Time could not be loaded.");
+    setMusicError(`${musicTracks[selectedTrack].title} could not be loaded.`);
     console.error(
       "Background music failed to load.",
       event.currentTarget.error,
@@ -147,7 +210,7 @@ export default function Navigation() {
       <aside className="dock" aria-label="Social profiles and appearance">
         <audio
           ref={musicRef}
-          src={musicUrl}
+          src={musicTracks[selectedTrack].src}
           loop
           preload="none"
           hidden
@@ -180,16 +243,47 @@ export default function Navigation() {
           <SunMoon size={18} />
         </button>
         <button
-          className="music-toggle"
-          aria-label={
-            musicPlaying ? "Turn music off" : "Turn music on"
-          }
-          aria-pressed={musicPlaying}
-          data-label={musicPlaying ? "Music on" : "Play music"}
-          onClick={toggleMusic}
+          className="music-control-toggle"
+          aria-label="Music controls"
+          aria-expanded={musicPickerOpen}
+          aria-controls="music-picker"
+          data-playing={musicPlaying}
+          data-label="Choose or play music"
+          onClick={() => setMusicPickerOpen((isOpen) => !isOpen)}
         >
           {musicPlaying ? <Volume2 size={18} /> : <VolumeX size={18} />}
         </button>
+        {musicPickerOpen && (
+          <div
+            className="music-picker"
+            id="music-picker"
+            ref={musicPickerRef}
+            role="group"
+            aria-label="Music controls"
+          >
+            {musicTracks.map((track, index) => (
+              <button
+                className="music-choice"
+                key={track.label}
+                type="button"
+                aria-pressed={selectedTrack === index}
+                onClick={() => selectMusicTrack(index)}
+              >
+                <span>{track.label}</span>
+                <small>{track.title}</small>
+              </button>
+            ))}
+            <button
+              className="music-playback-toggle"
+              type="button"
+              aria-pressed={musicPlaying}
+              onClick={toggleMusic}
+            >
+              {musicPlaying ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              {musicPlaying ? "Turn music off" : "Play music"}
+            </button>
+          </div>
+        )}
         {musicError && (
           <span className="music-error" role="status">
             {musicError}
