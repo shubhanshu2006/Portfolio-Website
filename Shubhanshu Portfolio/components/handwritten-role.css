@@ -1,0 +1,35 @@
+.handwritten-role {
+  width: min(100%, 21rem);
+  color: var(--accent);
+}
+
+.handwritten-role svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.handwritten-role path {
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .handwritten-role path {
+    stroke-dashoffset: 1;
+  }
+
+  body:has(.masthead[data-ready="true"]) .handwritten-role path {
+    animation: hero-pen-stroke 200ms linear var(--pen-delay) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handwritten-role path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-pen-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

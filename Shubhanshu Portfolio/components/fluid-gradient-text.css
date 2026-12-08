@@ -1,0 +1,46 @@
+@property --fluid-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 38%;
+}
+@property --fluid-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 60%;
+}
+.signature-footer {
+  display: grid;
+  justify-content: stretch;
+  gap: 18px;
+  padding-top: clamp(34px, 5vw, 72px);
+  text-align: center;
+}
+.fluid-wordmark {
+  margin: 0;
+  padding-block: .08em .14em;
+  font-size: clamp(32px, 10.5vw, 145px);
+  font-weight: 620;
+  letter-spacing: -.075em;
+  line-height: 1.05;
+  color: #ab481a;
+}
+@supports (background-clip: text) {
+  .fluid-wordmark {
+    background-image:
+      radial-gradient(ellipse 30% 125% at var(--fluid-x, 38%) var(--fluid-y, 60%), #ffc486 0%, #ff863f 33%, transparent 83%),
+      linear-gradient(112deg, var(--fluid-shadow, #973b14) 2%, #ef712d 32%, var(--fluid-mid, #ae4719) 68%, #e76b28 97%);
+    background-clip: text;
+    color: transparent;
+    transition: --fluid-x 240ms ease-out, --fluid-y 240ms ease-out;
+  }
+  .dark .fluid-wordmark {
+    --fluid-shadow: #df7033;
+    --fluid-mid: #e1793d;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluid-wordmark { transition: none; }
+}
+@media (forced-colors: active) {
+  .fluid-wordmark { background: none; color: CanvasText; }
+}
