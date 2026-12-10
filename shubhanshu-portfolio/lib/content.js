@@ -3,8 +3,12 @@ export const projects = [
     title: "CareerForge",
     build: {
       diagram: "radar",
+      steps: [
+        ["Sources", "Where openings start", "Company career pages and hiring feeds are the starting point for a new listing."],
+        ["Watch", "Watching for change", "CareerForge monitors those sources for newly published roles."],
+        ["Discover", "A fresh opening surfaces", "Students and early-career developers can discover a role as soon as it goes live."],
+      ],
       heading: "Catching a fresh listing",
-      description: "CareerForge watches company career pages and hiring feeds, surfacing new openings as they go live.",
     },
     year: "2026",
     desc: "CareerForge is a Career Operating System built for students and early-career professionals. While traditional job boards surface opportunities after they've already accumulated hundreds of applicants, CareerForge continuously monitors company career pages and exclusive hiring sources to surface jobs the moment they go live.",
@@ -29,8 +33,12 @@ export const projects = [
     title: "Sensei",
     build: {
       diagram: "wave",
+      steps: [
+        ["Prompt", "The opening question", "A technical prompt starts the interview. Candidates can respond by voice or text."],
+        ["Listen", "Capturing the response", "The candidate’s answer gives the interview context for the next exchange."],
+        ["Adapt", "A more specific follow-up", "The next question builds on the answer to explore the candidate’s reasoning."],
+      ],
       heading: "An interview that listens",
-      description: "Voice and text responses shape the next question. Adaptive follow-ups let the interview explore a candidate’s reasoning.",
     },
     year: "2026",
     desc: "SENSEI is an AI-powered technical interview and screening platform featuring real-time multimodal voice and text interviews, adaptive follow-ups, automated resume screening, AI-driven evaluation, and recruiter-focused analytics.",
@@ -58,8 +66,12 @@ export const projects = [
     title: "Dharitri",
     build: {
       diagram: "parcel",
+      steps: [
+        ["Locate", "Finding the parcel", "MapLibre places the parcel in the context of the surrounding land."],
+        ["Outline", "Drawing its boundary", "The map traces the parcel geometry stored in PostGIS."],
+        ["Track", "Following acquisition", "The same parcel can be tracked from the initial proposal through possession."],
+      ],
       heading: "Following a parcel",
-      description: "MapLibre draws each boundary from PostGIS data so teams can follow a parcel from proposal to possession.",
     },
     year: "2026",
     desc: "DHARITRI is a GIS-enabled land acquisition management platform that digitizes the complete acquisition lifecycle from project proposal to final possession, enabling standardized workflows, geospatial parcel tracking, real-time monitoring, and data-driven decision support.",
@@ -86,8 +98,12 @@ export const projects = [
     title: "BharatSetu",
     build: {
       diagram: "route",
+      steps: [
+        ["Report", "A citizen raises a case", "A complaint enters the system for review and assignment."],
+        ["Triage", "Finding the right authority", "AI-assisted triage helps route the complaint to the responsible authority."],
+        ["Track", "Keeping the case visible", "Status tracking and escalation help teams follow a complaint through resolution."],
+      ],
       heading: "Routing a civic complaint",
-      description: "AI-assisted triage directs complaints to the responsible authority. Tracking and escalation keep each case visible.",
     },
     year: "2026",
     desc: "BharatSetu is a scalable civic-tech platform that bridges citizens and authorities through AI-assisted complaint triage, real-time tracking, SLA enforcement, and data-driven administrative insights to ensure transparent and accountable governance.",
