@@ -101,7 +101,7 @@ export default function Home() {
               </div>
               <figcaption>
                 <span>
-                  <MapPin size={13} /> Based in India
+                  <MapPin size={13} /> Shubhanshu Singh · India
                 </span>
                 <b aria-hidden="true">
                   SS<span>.</span>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { githubUrl, linkedinUrl } from "../lib/profile";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -24,6 +25,10 @@ export function About() {
             Node.js, Next.js and Python, and I specialize in building scalable,
             maintainable applications while emphasizing clean architecture,
             performance, and reliability.
+          </p>
+          <p className="about-profiles">
+            Explore my code on <a href={githubUrl} rel="me">GitHub</a> or
+            connect with me on <a href={linkedinUrl} rel="me">LinkedIn</a>.
           </p>
           <a className="text-link" href="#skills">
             Explore my toolkit <ArrowDownRight size={16} />

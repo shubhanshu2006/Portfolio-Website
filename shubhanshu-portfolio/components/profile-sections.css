@@ -25,6 +25,10 @@
 .about-copy .text-link {
   margin: 22px 0 0;
 }
+.about-profiles a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .studio-preview {
   display: block;
   overflow: hidden;
