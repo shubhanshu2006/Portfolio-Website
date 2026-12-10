@@ -1110,43 +1110,130 @@
   font-size: clamp(28px, 3vw, 42px);
 }
 
-.actions .action-link,.project-links .action-link {
- display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:7px 16px;
- border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.2;text-decoration:none;white-space:nowrap;
+.actions .action-link,
+.project-links .action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.actions .action-link {min-height:48px;font-size:15px;}
-.actions .action-main,.project-links .action-main {
- padding-inline:19px 7px;color:#fff7ee;border:1px solid #695142;
- background:linear-gradient(145deg,#473329,#292321);box-shadow:inset 0 1px #ffffff18,0 5px 12px -8px #321a10aa;
+.actions .action-main,
+.project-links .action-main {
+  min-height: 46px;
+  padding-inline: 17px 8px;
+  font-size: 15px;
+  color: #fff7ee;
+  border: 1px solid #695142;
+  background: linear-gradient(145deg, #473329, #292321);
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 5px 12px -8px #321a10aa;
 }
-.action-arrow {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffab76;color:#392015;}
-.actions .action-arrow {width:32px;height:32px;}
-.actions .action-secondary,.project-links .action-secondary {
- color:var(--ink);border:1px solid var(--line);background:var(--panel);box-shadow:inset 0 1px #ffffff14;
+.action-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffab76;
+  color: #392015;
 }
-.action-secondary svg {color:var(--accent);}
-.project-links {flex-wrap:wrap;}
-.action-link:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
-@media(hover:hover) {
- .action-link:hover .action-arrow {background:#ffc097;}
- .actions .action-secondary:hover,.project-links .action-secondary:hover {border-color:var(--accent);}
+.actions .action-arrow {
+  width: 30px;
+  height: 30px;
 }
-@media(prefers-reduced-motion:no-preference) {
- .actions .action-link,.project-links .action-link {transition:transform .18s ease,border-color .18s ease;}
- .action-link .action-arrow {transition:transform .18s ease,background .18s ease;}
- .action-link:is(:hover,:focus-visible) .action-arrow {transform:translateX(2px);}
- .actions .action-link:active,.project-links .action-link:active {transform:scale(.97);}
+.actions .action-secondary,
+.project-links .action-secondary {
+  padding-inline: 15px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: inset 0 1px #ffffff14;
+}
+.action-secondary svg {
+  color: var(--accent);
+}
+.project-links {
+  flex-wrap: wrap;
+}
+.action-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .action-link:hover .action-arrow {
+    background: #ffc097;
+  }
+  .actions .action-secondary:hover,
+  .project-links .action-secondary:hover {
+    border-color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actions .action-link,
+  .project-links .action-link {
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .action-link .action-arrow {
+    transition:
+      transform 0.18s ease,
+      background 0.18s ease;
+  }
+  .action-link:is(:hover, :focus-visible) .action-arrow {
+    transform: translateX(2px);
+  }
+  .actions .action-link:active,
+  .project-links .action-link:active {
+    transform: scale(0.97);
+  }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .actions .action-main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .actions .action-main::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -30% 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 23%, #ffbd8336 48%, transparent 70%);
+    transform: translateX(-110%);
+  }
+  .actions .action-main:is(:hover, :focus-visible)::before {
+    animation: project-button-sheen 620ms cubic-bezier(.25,.7,.3,1) both;
+  }
+  @keyframes project-button-sheen {
+    to { transform: translateX(110%); }
+  }
   .actions .action-link {
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
   }
   .actions .action-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 7px 15px -9px var(--accent);
   }
-  .actions .action-main:hover .action-arrow {
-    transform: translate(2px, 2px);
+  .actions .action-main:is(:hover, :focus-visible) .action-arrow {
+    transform: translate(1px, 1px) rotate(-12deg);
   }
   .actions .action-secondary svg,
   .dock > a img {
@@ -1306,7 +1393,9 @@
   border: 1px solid #ffba8860;
   border-radius: 16px;
   background: linear-gradient(145deg, #ffca9b24, #fff4e909);
-  box-shadow: inset 0 1px #fff3e626, 0 8px 20px -17px #000;
+  box-shadow:
+    inset 0 1px #fff3e626,
+    0 8px 20px -17px #000;
   color: #ffba88;
 }
 .contact-letter > .contact-icon svg {
@@ -1380,15 +1469,19 @@
 }
 .contact-layout form > .button {
   min-width: 174px;
-  box-shadow: 0 9px 22px -14px color-mix(in srgb, var(--orange) 80%, transparent);
+  box-shadow: 0 9px 22px -14px
+    color-mix(in srgb, var(--orange) 80%, transparent);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-layout form > .button {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
   .contact-layout form > .button:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 12px 25px -13px color-mix(in srgb, var(--orange) 85%, transparent);
+    box-shadow: 0 12px 25px -13px
+      color-mix(in srgb, var(--orange) 85%, transparent);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
