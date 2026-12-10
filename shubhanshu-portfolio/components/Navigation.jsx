@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import Loader from "./Loader";
+import { profileLinks } from "../lib/profile";
 import CommandPalette from "./CommandPalette";
 import {
   preloadKnightImages,
@@ -28,14 +29,7 @@ const links = [
   "Contact",
 ];
 const socials = [
-  ["GitHub", "github", "https://github.com/shubhanshu2006"],
-  ["LeetCode", "leetcode", "https://leetcode.com/u/shubhanshu_18/"],
-  [
-    "LinkedIn",
-    "linkedin",
-    "https://www.linkedin.com/in/shubhanshu-singh-684131333/",
-  ],
-  ["X", "x", "https://x.com/Shubhanshu__10"],
+  ...profileLinks,
   ["Email", "gmail", "mailto:shubhanshus450@gmail.com"],
 ];
 const musicTracks = [
@@ -207,7 +201,18 @@ export default function Navigation() {
           </div>
         </nav>
       </header>
-      <aside className="dock" aria-label="Social profiles and appearance">
+      <aside
+        className="dock"
+        aria-label="Social profiles and appearance"
+        onPointerEnter={({ currentTarget, clientX, pointerType }) => {
+          if (pointerType === "touch") {
+            delete currentTarget.dataset.entrySide;
+            return;
+          }
+          const { left, width } = currentTarget.getBoundingClientRect();
+          currentTarget.dataset.entrySide = clientX < left + width / 2 ? "left" : "right";
+        }}
+      >
         <audio
           ref={musicRef}
           src={musicTracks[selectedTrack].src}

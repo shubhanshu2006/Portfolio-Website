@@ -11,6 +11,24 @@ import Gallery from "../components/Gallery";
 import Skills from "../components/Skills";
 import SkillMark from "../components/SkillMark";
 import MotionDetails from "../components/MotionDetails";
+import { portfolioTitle, portrait, profileLinks, siteUrl } from "../lib/profile";
+
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  name: portfolioTitle,
+  isPartOf: { "@type": "WebSite", name: "Shubhanshu Singh", url: siteUrl + "/" },
+  url: siteUrl + "/",
+  mainEntity: {
+    "@type": "Person",
+    "@id": siteUrl + "/#person",
+    name: "Shubhanshu Singh",
+    jobTitle: "Full-Stack Developer",
+    url: siteUrl + "/",
+    image: new URL(portrait.url, siteUrl).href,
+    sameAs: profileLinks.map(([, , url]) => url),
+  },
+};
 
 const stack = [
   "React",
@@ -30,6 +48,7 @@ const stack = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage) }} />
       <Navigation />
       <MotionDetails />
       <main id="main">
@@ -47,9 +66,8 @@ export default function Home() {
               </h1>
               <HandwrittenRole />
               <p className="summary">
-                I turn ideas into scalable digital products, combining
-                thoughtful engineering, and seamless user
-                experiences.
+                I’m a full-stack developer based in India. My portfolio includes
+                Dharitri, a land acquisition platform, and Sensei, an interview platform.
               </p>
               <div className="actions">
                 <a className="action-link action-main" href="#projects">
@@ -57,7 +75,7 @@ export default function Home() {
                 </a>
                 <a
                   className="action-link action-secondary"
-                  href="https://drive.google.com/file/d/1lqPbRnRvGQ8IQYlbkQ_nmmKDTqdiauti/view?usp=drive_link"
+                  href="https://drive.google.com/file/d/1KZvX4ybcqSd9xq9t0umiTYOIUmwpOAsz/view?usp=sharing"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -70,10 +88,10 @@ export default function Home() {
                 <div className="orbit" aria-hidden="true" />
                 <div className="photo">
                   <Image
-                    src="/Shubhanshu Singh.png"
-                    alt="Portrait of Shubhanshu Singh"
-                    width={640}
-                    height={640}
+                    src={portrait.url}
+                    alt={portrait.alt}
+                    width={portrait.width}
+                    height={portrait.height}
                     priority
                     sizes="(max-width: 720px) 78vw, 340px"
                   />

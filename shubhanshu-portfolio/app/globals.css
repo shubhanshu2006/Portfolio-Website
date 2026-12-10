@@ -859,6 +859,22 @@ footer > span {
   border-radius: 15px;
   gap: 4px;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dock {
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 460ms ease-out;
+  }
+  .dock[data-entry-side="left"] {
+    transform-origin: left bottom;
+  }
+  .dock[data-entry-side="right"] {
+    transform-origin: right bottom;
+  }
+  .dock[data-entry-side]:hover {
+    transform: translateX(-50%) scale(1.055, 1.035);
+    box-shadow: 0 10px 28px #0003;
+  }
+}
 .dock a,
 .dock button,
 .to-top {

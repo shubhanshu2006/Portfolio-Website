@@ -1137,6 +1137,31 @@
  .action-link:is(:hover,:focus-visible) .action-arrow {transform:translateX(2px);}
  .actions .action-link:active,.project-links .action-link:active {transform:scale(.97);}
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .actions .action-link {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+  .actions .action-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px -9px var(--accent);
+  }
+  .actions .action-main:hover .action-arrow {
+    transform: translate(2px, 2px);
+  }
+  .actions .action-secondary svg,
+  .dock > a img {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .actions .action-secondary:hover svg {
+    transform: translateY(-2px) rotate(-8deg);
+  }
+  .dock > a:hover img {
+    transform: scale(1.4);
+  }
+  .actions .action-link:active {
+    transform: scale(0.97);
+  }
+}
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
