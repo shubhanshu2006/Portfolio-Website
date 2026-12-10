@@ -4,6 +4,22 @@ import Image from "next/image";
 import { ArrowUpRight, Github } from "lucide-react";
 import { projects } from "../lib/content";
 import TechnologyLogo from "./TechnologyLogo";
+import BuildReveal from "./BuildReveal";
+
+function ProjectPreview({ project }) {
+  const screenshot = (
+    <a href={project.site} target="_blank" rel="noreferrer"
+      className="project-image" aria-label={"Visit " + project.title}>
+      <span className="project-screen">
+        <Image src={project.img} alt={project.title + " interface"} fill
+          sizes="(max-width:720px) 90vw, 540px" />
+      </span>
+    </a>
+  );
+  return project.featured
+    ? <BuildReveal project={project}>{screenshot}</BuildReveal>
+    : screenshot;
+}
 
 export default function Projects() {
   const [all, setAll] = useState(false);
@@ -30,22 +46,7 @@ export default function Projects() {
           .filter((p) => all || p.featured)
           .map((p) => (
             <article className="project" key={p.title}>
-              <a
-                href={p.site}
-                target="_blank"
-                rel="noreferrer"
-                className="project-image"
-                aria-label={"Visit " + p.title}
-              >
-                <span className="project-screen">
-                  <Image
-                    src={p.img}
-                    alt={p.title + " interface"}
-                    fill
-                    sizes="(max-width:720px) 90vw, 540px"
-                  />
-                </span>
-              </a>
+              <ProjectPreview project={p} />
               <div className="project-copy">
                 <span className="mono">{p.year}</span>
                 <h3>{p.title}</h3>
