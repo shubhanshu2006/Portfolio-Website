@@ -1,4 +1,4 @@
-export const siteUrl = "https://shubhanshu10.dev";
+export const siteUrl = "https://www.shubhanshu10.dev";
 export const portfolioTitle = "Shubhanshu Singh | Full-Stack Developer Portfolio";
 export const portrait = {
   url: "/Shubhanshu Singh.png",

@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://shubhanshu10.dev/sitemap.xml
+Sitemap: https://www.shubhanshu10.dev/sitemap.xml
