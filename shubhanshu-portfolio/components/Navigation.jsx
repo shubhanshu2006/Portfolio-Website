@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
+  Play,
+  Pause,
   Menu,
   SunMoon,
   Volume2,
@@ -33,11 +35,14 @@ const socials = [
   ["Email", "gmail", "mailto:shubhanshus450@gmail.com"],
 ];
 const musicTracks = [
-  { label: "Music 1", title: "Time", src: "/Time.mp3" },
+  { title: "Time", src: "/Time.mp3" },
   {
-    label: "Music 2",
     title: "Iktara",
     src: "/Iktara%20Instrumental%20Wake%20Up%20Sid%20Calming%20Work%20BGM%20Soothing%20After%20Work%20Relief%20Amit%20Trivedi.mp3",
+  },
+  {
+    title: "Winning Speech",
+    src: "/Winning_Speech_Music_Video_Karan_Aujla_Mxrci_Latest_Punjabi_Songs_2024.mp3",
   },
 ];
 
@@ -51,7 +56,6 @@ export default function Navigation() {
   const [musicPickerOpen, setMusicPickerOpen] = useState(false);
   const musicRef = useRef(null);
   const musicPickerRef = useRef(null);
-  const resumeMusicAfterTrackChangeRef = useRef(false);
   const finish = useCallback(() => setLoaded(true), []);
   useEffect(() => {
     preloadKnightImages();
@@ -88,24 +92,6 @@ export default function Navigation() {
       document.removeEventListener("pointerdown", closeMusicPicker);
     };
   }, []);
-  useEffect(() => {
-    if (!resumeMusicAfterTrackChangeRef.current) return;
-    resumeMusicAfterTrackChangeRef.current = false;
-
-    const audio = musicRef.current;
-    if (!audio) return;
-
-    audio.play().then(
-      () => setMusicPlaying(true),
-      (error) => {
-        setMusicPlaying(false);
-        setMusicError(
-          `${musicTracks[selectedTrack].title} could not be played. Try again.`,
-        );
-        console.error("Background music playback failed.", error);
-      },
-    );
-  }, [selectedTrack]);
   function toggleTheme() {
     const dark = !document.documentElement.classList.contains("dark");
     triggerKnightThemeTransition(() => {
@@ -113,45 +99,24 @@ export default function Navigation() {
       localStorage.setItem("theme", dark ? "dark" : "light");
     }, dark);
   }
-  async function toggleMusic() {
+  async function selectMusicTrack(index) {
     const audio = musicRef.current;
-    if (!audio) {
-      const error = new Error("The background music player is unavailable.");
-      setMusicError("Music player is unavailable.");
-      console.error("Background music playback failed.", error);
-      return;
-    }
-
-    if (musicPlaying) {
-      audio.pause();
-      setMusicPlaying(false);
-      setMusicError("");
-      return;
-    }
-
+    if (!audio) return;
     setMusicError("");
+    if (index === selectedTrack && !audio.paused) {
+      audio.pause();
+      return;
+    }
+    const source = new URL(musicTracks[index].src, document.baseURI).href;
+    if (audio.src !== source) audio.src = source;
+    setSelectedTrack(index);
     try {
       await audio.play();
-      setMusicPlaying(true);
     } catch (error) {
-      setMusicPlaying(false);
-      setMusicError(
-        `${musicTracks[selectedTrack].title} could not be played. Try again.`,
-      );
-      console.error("Background music playback failed.", error);
+      if (error.name !== "AbortError" && audio.src === source) {
+        setMusicError(musicTracks[index].title + " could not be played. Try again.");
+      }
     }
-  }
-  function selectMusicTrack(trackIndex) {
-    const audio = musicRef.current;
-    const wasPlaying = musicPlaying;
-    setSelectedTrack(trackIndex);
-    setMusicError("");
-
-    if (!audio || trackIndex === selectedTrack) return;
-
-    audio.pause();
-    setMusicPlaying(false);
-    resumeMusicAfterTrackChangeRef.current = wasPlaying;
   }
   function handleMusicError(event) {
     setMusicPlaying(false);
@@ -215,7 +180,9 @@ export default function Navigation() {
       >
         <audio
           ref={musicRef}
-          src={musicTracks[selectedTrack].src}
+          src={musicTracks[0].src}
+          onPlaying={() => setMusicPlaying(true)}
+          onPause={() => setMusicPlaying(false)}
           loop
           preload="none"
           hidden
@@ -269,24 +236,17 @@ export default function Navigation() {
             {musicTracks.map((track, index) => (
               <button
                 className="music-choice"
-                key={track.label}
+                key={track.src}
                 type="button"
-                aria-pressed={selectedTrack === index}
+                aria-label={(selectedTrack === index && musicPlaying ? "Pause " : "Play ") + track.title}
+                data-playing={selectedTrack === index && musicPlaying}
                 onClick={() => selectMusicTrack(index)}
               >
-                <span>{track.label}</span>
-                <small>{track.title}</small>
+                <span>{track.title}</span>
+                {selectedTrack === index && musicPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
               </button>
             ))}
-            <button
-              className="music-playback-toggle"
-              type="button"
-              aria-pressed={musicPlaying}
-              onClick={toggleMusic}
-            >
-              {musicPlaying ? <VolumeX size={16} /> : <Volume2 size={16} />}
-              {musicPlaying ? "Turn music off" : "Play music"}
-            </button>
+
           </div>
         )}
         {musicError && (

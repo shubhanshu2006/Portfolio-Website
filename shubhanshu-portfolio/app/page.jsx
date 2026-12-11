@@ -11,13 +11,22 @@ import Gallery from "../components/Gallery";
 import Skills from "../components/Skills";
 import SkillMark from "../components/SkillMark";
 import MotionDetails from "../components/MotionDetails";
-import { portfolioTitle, portrait, profileLinks, siteUrl } from "../lib/profile";
+import {
+  portfolioTitle,
+  portrait,
+  profileLinks,
+  siteUrl,
+} from "../lib/profile";
 
 const profilePage = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   name: portfolioTitle,
-  isPartOf: { "@type": "WebSite", name: "Shubhanshu Singh", url: siteUrl + "/" },
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Shubhanshu Singh",
+    url: siteUrl + "/",
+  },
   url: siteUrl + "/",
   mainEntity: {
     "@type": "Person",
@@ -48,7 +57,10 @@ const stack = [
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage) }}
+      />
       <Navigation />
       <MotionDetails />
       <main id="main">
@@ -66,12 +78,15 @@ export default function Home() {
               </h1>
               <HandwrittenRole />
               <p className="summary">
-                I’m a full-stack developer based in India. My portfolio includes
-                Dharitri, a land acquisition platform, and Sensei, an interview platform.
+                I'm a developer who enjoys solving complex problems, exploring
+                new technologies, and bringing ideas to life through code.
               </p>
               <div className="actions">
                 <a className="action-link action-main" href="#projects">
-                  View projects <span className="action-arrow"><ArrowDownRight size={16}/></span>
+                  View projects{" "}
+                  <span className="action-arrow">
+                    <ArrowDownRight size={16} />
+                  </span>
                 </a>
                 <a
                   className="action-link action-secondary"
@@ -79,7 +94,7 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <FileText size={16} aria-hidden="true"/> View resume
+                  <FileText size={16} aria-hidden="true" /> View resume
                 </a>
               </div>
             </div>
